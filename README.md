@@ -15,7 +15,7 @@ Clinical resting-state electroencephalography (EEG) models expect patients to re
 - **Dual-track clinical safety**: Track 1 archives the raw microvolt EEG untouched for clinician visual review; Track 2 edits an independent single-patient 16-channel copy before frozen decoding.
 - **112-parameter dual-cue safety router (`6.6 KiB`)**: Combines posterior spectral features (99 parameters) with non-alpha frontal ocular-EMG cues (13 parameters), plus an optional development-calibrated **slowing-safe mode** for pathological slowing and older cohorts.
 - **Two-stage physical waveform editor**: Stage 1 applies pre-CAR ocular clipping, individualized spectral-shift prediction, and zero-phase FIR filtering; Stage 2 applies scale-equivariant complex depthwise filtering and residual rectified flow refinement with exact identity bypass `f(x | 0) = x`.
-- **Unified four-state extension (`WaveEdit-MultiState`)**: One state-conditioned network covering eyes open/closed, 2-hour cognitive fatigue, sleep deprivation, active visual task, and sequential compound editing in `0.58–1.30 s` per 5-minute CPU recording.
+- **Unified four-state extension (`WaveEdit-MultiState`)**: One state-conditioned network covering eyes open/closed, 2-hour cognitive fatigue, sleep deprivation, active visual task, and sequential compound editing in `0.64–1.30 s` per 5-minute CPU recording.
 
 ---
 
