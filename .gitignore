@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db
+*.log
+*.edf
+*.bdf
+*.fif
+*.set
+*.mat
+private_data/
