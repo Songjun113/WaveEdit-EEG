@@ -3,66 +3,66 @@
     "version": "v7_round9_locked_20261215",
     "cpu_hardware": "Intel(R) Xeon(R) Gold 6330 CPU @ 2.00GHz",
     "torch_version": "2.5.1+cu121",
-    "table2_footnote": "*Unified 10-decoder panel note: Panels A1–A2, Fig. 3a–f, and Supplementary Table 6 evaluate the same 10-decoder panel (fixed random seed, participant-weighted matched schedules with participant-grouped CNN validation; unedited EO MAE 15.78 yr, WaveEdit-EEG MAE 13.88 yr, 2× pooled full MAE 14.85 yr, recorded EC reference 13.03 yr). All paired Δ and two-sided nominal P-values derive from participant-level paired bootstrap resampling (2,000 replicates; minimum two-sided resolution P = 0.0005) on equal-weighted 10-decoder averages computed from unrounded predictions. Post-hoc exploratory Holm–Bonferroni P-values across 21 primary significant contrasts appear in Supplementary Table 7.",
+    "table2_footnote": "*Unified 10-decoder panel note: Panels A1–A2, Fig. 3a–f, and Supplementary Table 6 evaluate the same 10-decoder panel (fixed random seed, participant-weighted matched schedules with participant-grouped CNN validation; unedited EO MAE 15.78 yr, WaveEdit-EEG MAE 13.88 yr, mixed-state retraining [2× pooled full] MAE 14.85 yr, recorded EC reference 13.03 yr). All paired Δ and two-sided nominal P-values derive from participant-level paired bootstrap resampling (2,000 replicates; minimum two-sided resolution P = 0.0005) on equal-weighted 10-decoder averages computed separately per decoder from unrounded predictions. All 26 primary, boundary, and key null/comparator contrasts are itemized with effect sizes and 95% CIs in Supplementary Table 7.",
     "table3_footnote": "Pure-CPU latency benchmarked on Intel Xeon Gold 6330 @ 2.00 GHz (PyTorch 2.5.1, 4 CPU threads, batch size = 1, 3 warm-up runs + 20 timed runs, median latency reported). Binary MiB units (1 MiB = 1,048,576 bytes) match Figures 1 and 5. Because PyTorch CPU 1D reflection padding lacks native FP16 kernels, FP16 weights are stored compactly and cast to FP32 at runtime (relative waveform L2 difference = 0.0035)."
   },
   "table1": {
     "headers": [
-      "Evaluation block",
-      "Cohorts and clinical populations",
-      "Unique baseline participants / records",
-      "Additional longitudinal and clinical analyses",
-      "Physiological states and transitions",
+      "Cohort group",
+      "Cohorts and populations",
+      "Baseline count (unit)",
+      "Key longitudinal / clinical subsets",
+      "States / transitions",
       "Role and leakage isolation"
     ],
     "rows": [
       [
-        "Block 1: Development paired eye-state (4 cohorts)",
-        "Dortmund Vital (n = 608), TDBRAIN (n = 1,281), LEMON (n = 210), OpenNeuro paired resting cohort (n = 43)",
-        "2,142",
-        "Dortmund: 592 paired 2-h fatigue (Pre/Post × EC/EO) and 208 5-yr longitudinal pairs. TDBRAIN: 514 MDD (343 MDD, 171 HC) and 385 ADHD (214 ADHD, 171 shared HC)",
-        "Paired EC and EO; 2-h cognitive fatigue (Pre/Post × EC/EO)",
-        "Trains 4-cohort eye-state editor and dual-cue eye router; TDBRAIN clinical tasks evaluated with a 3-cohort editor excluding TDBRAIN; Dortmund fatigue evaluated with leave-Dortmund-out decoders"
+        "Development cohorts (4)",
+        "Dortmund Vital (608), TDBRAIN (1,281), LEMON (210), OpenNeuro rest (43)",
+        "2,142 participants",
+        "Dortmund: 592 2-h fatigue, 208 5-yr retest; TDBRAIN: 514 MDD, 385 ADHD (171 shared HC)",
+        "EC ↔ EO; 2-h fatigue",
+        "Trains eye editor and dual-cue router; ADHD/MDD tested with editor trained without TDBRAIN; fatigue tested with decoders trained without Dortmund"
       ],
       [
-        "Block 2: External unseen brain-age benchmark (5 cohorts)",
-        "Paired PD-HC cohort (n = 49), sleep-deprivation baseline cohort (n = 37 session-1 paired EC/EO), plus 3 independent adult/lifespan cohorts (n = 45, n = 69, n = 60)",
-        "260",
-        "Adult sensitivity subset (4 cohorts, n = 211); paired PD-HC cohort (25 PD, 24 HC; n = 49); sleep-deprivation cohort also contributes 36 longitudinal EC pairs and 68 longitudinal EO pairs (including 31 EO-only longitudinal participants outside the 37 paired baseline entries)",
-        "Paired EC and EO; sleep deprivation vs normal sleep (EC and EO)",
-        "Zero exposure during eye-state editor, conjoint eye router, and brain-age decoder training; sleep-deprivation transitions excluded from 4-state external eye validation"
+        "Unseen brain-age sites (5)",
+        "Dual-state PD-HC (49), sleep-loss baseline (37), plus 3 adult cohorts (45, 69, 60)",
+        "260 participants",
+        "Adult subset (211); dual-state PD-HC (25 PD, 24 HC); longitudinal sleep loss (36 EC, 68 EO)",
+        "EC ↔ EO; sleep loss",
+        "Zero exposure in eye editor, dual-cue router, and brain-age decoder training"
       ],
       [
-        "Block 3: External clinical and cognitive-task validation (10 cohorts)",
-        "Schizophrenia (ASEEG n = 97; RepOD n = 28; MHRC n = 84), Dementia (AD n = 36, FTD n = 23, healthy CN n = 29; total n = 88), Cross-site PD (Site A EC n = 136; Site B EO n = 149), MDD and active task (Mumtaz 3-state n = 44; MODMA n = 53; paired MDD n = 119; OSF MDD n = 18)",
-        "816",
-        "Mumtaz MDD cohort (27 MDD, 17 HC) provides paired EC, EO, and active visual cognitive-task EEG within the same 44 participants",
-        "Paired EC/EO, single-state clinical EC/EO, and active cognitive task",
-        "Site-level and participant-level isolation; zero overlap with eye-state editor training cohorts; dementia cohort audited for off-target router activation"
+        "External clinical cohorts (10)",
+        "SCZ (ASEEG 97, RepOD 28, MHRC 84), Dementia (88: 36 AD, 23 FTD, 29 CN), Cross-site PD (136 EC, 149 EO), MDD/Task (44, 53, 119, 18)",
+        "816 participants",
+        "Mumtaz MDD (44: 27 MDD, 17 HC) provides EC, EO, and active visual task within the same participants",
+        "EC, EO, active visual task",
+        "Site- and participant-isolated; zero overlap with eye-editor training; dementia audited for false-EO safety"
       ],
       [
-        "Block 4: Hospital A psychiatric outpatient archive (1 hospital)",
-        "Hospital A (Hangzhou 7th): unlabeled psychiatric outpatient archive (10,348 parsed visits across 9,282 unique first visits; 787,125 4-s epochs; 65.21% router-estimated mixed eye-state)",
-        "9,282",
-        "1,065 consecutive returning pairs (median 298 d); 999 short-prefix records (≥64 s); 752 MDD patients / 820 HAMD-24 pairs (7-d locked split; 772 / 846 within 30 d); 2,291 prognosis EHR & 662 / 342 longitudinal EHR patients for medication confounding audit",
-        "Unlabeled mixed EC/EO without video/EOG ground truth",
-        "Zero-shot external hospital deployment, clinical fidelity, and medication audits only; never used for editor or router training"
+        "Hospital A outpatient archive (1)",
+        "Hangzhou 7th People's Hospital: unlabeled routine psychiatric outpatients (10,348 visits; 787,125 4-s epochs)",
+        "9,282 first-visit patients",
+        "1,065 repeat pairs (298 d); 999 brief records (≥64 s); 752 HAMD-24 patients; 2,291 EHR medication patients",
+        "Unlabeled mixed EC/EO (no video/EOG)",
+        "Zero-shot hospital retention, artifact attribution, clinical fidelity, and medication audits only"
       ],
       [
-        "Block 5: Hospital B external closed-eyes archive (1 hospital)",
-        "Hospital B (West China Hospital): external closed-eyes MDD/HC archive (n = 2,711: 2,554 MDD, 157 HC; 824 aged ≥50 yr [all MDD]; 64,286 4-s windows; unknown native voltage units)",
-        "2,711",
-        "2,698 unique participant groups for 5-fold grouped MDD-vs-HC classification",
-        "Verified clinical EC (scale-invariant evaluation only)",
-        "Zero-shot cross-hospital EC off-target safety & MDD fidelity audit; scale-invariant routing and features only (no cross-center amplitude claims)"
+        "Hospital B closed-eyes archive (1)",
+        "West China Hospital: MDD (2,554) and HC (157); 824 aged ≥50 yr (all MDD); 64,286 4-s windows",
+        "2,711 clinical records (2,698 clusters)",
+        "5-fold patient-cluster MDD vs HC classification; uncalibrated native voltage units",
+        "Standard clinical EC protocol (scale-invariant)",
+        "Zero-shot cross-hospital EC specificity and diagnostic stability audit only"
       ],
       [
-        "Total across all 21 cohorts",
-        "19 public research cohorts + 2 independent Chinese tertiary hospital archives spanning 8 neuropsychiatric/neurological disorders",
-        "15,211 (3,218 public participants + 9,282 Hospital A first visits + 2,711 Hospital B records across 2,698 clusters)",
-        "Longitudinal, multi-state, HAMD-24, EHR medication, and clinical subsets itemized separately above (>15,200 total EEG recordings)",
-        "4 physiological transitions: Eye (EO↔EC), 2-h Fatigue, Sleep Deprivation, Active Task",
-        "Public cohorts isolated at site and participant level; both hospitals evaluated zero-shot without editor or router training"
+        "Total (21 cohorts)",
+        "19 public research cohorts + 2 independent tertiary hospitals (8 disorders)",
+        "15,211 total (3,218 public participants + 11,993 hospital records)",
+        "All longitudinal, HAMD-24, EHR medication, and clinical subsets listed separately above",
+        "4 transitions (Eye, Fatigue, Sleep loss, Task)",
+        "Public cohorts isolated at site/participant level; both hospitals evaluated zero-shot"
       ]
     ]
   },
@@ -85,71 +85,71 @@
         "Single-patient WaveEdit-EEG outperforms cohort-batched EA and AdaBN without modifying frozen decoder weights"
       ],
       [
-        "A2 · Frozen deployment vs multi-state pooled training",
+        "A2 · Frozen deployment vs mixed-state retraining",
         "External brain-age EO → EC (5 unseen sites, n = 260; same unified panel*)",
-        "Unedited EO: 15.78 yr; 1× pooled (50/50): 14.96 yr; 2× pooled (matched / full): 14.78 / 14.85 yr (5 non-FMs: 13.99 yr); Discard-EO: 15.61 yr",
-        "Auto-routed WaveEdit-EEG: 14.88 yr (5 non-FMs: 13.89 yr); Frozen EC + WaveEdit-EEG: 13.88 yr (5 non-FMs: 13.13 yr); 2× pooled + Auto / Full WaveEdit-EEG: 14.31 / 13.59 yr",
-        "Frozen Full − Raw EO: −1.90 yr [−2.60, −1.19], P = 0.0005; − 1× pooled: −1.07 yr [−1.63, −0.52], P = 0.0005; − 2× matched: −0.89 [−1.45, −0.34], P = 0.0030; − 2× full: −0.97 [−1.54, −0.39], P = 0.0005; Auto − 2× full: +0.03 [−0.22, +0.30], P = 0.801 (5 non-FMs: −0.10, P = 0.506); 2×+Full − 2× full: −1.26 [−1.89, −0.62], P = 0.0005",
-        "Under known eye state, frozen WaveEdit-EEG beats pooled retraining across 1× and 2× budgets (and across 5 non-foundation decoders); under automatic routing, editing shows no significant difference from 2× pooled retraining and improves 2× pooled further when stacked"
+        "Unedited EO: 15.78 yr; 1× mixed (50/50): 14.96 yr; Mixed-state retraining (2× pooled matched / full): 14.78 / 14.85 yr (5 non-FMs: 13.99 yr); Discard-EO: 15.61 yr",
+        "Auto-routed WaveEdit-EEG: 14.88 yr (5 non-FMs: 13.89 yr); Known-state WaveEdit-EEG: 13.88 yr (5 non-FMs: 13.13 yr); Mixed-state + Auto / Known-state WaveEdit-EEG: 14.31 / 13.59 yr",
+        "Known-state − Raw EO: −1.90 yr [−2.60, −1.19], P = 0.0005; − 1× mixed: −1.07 yr [−1.63, −0.52], P = 0.0005; − 2× matched: −0.89 [−1.45, −0.34], P = 0.0030; − Mixed-state full: −0.97 [−1.54, −0.39], P = 0.0005; Auto − Mixed-state full: +0.03 [−0.22, +0.30], P = 0.801 (5 non-FMs: −0.10, P = 0.506); Mixed+Known − Mixed full: −1.26 [−1.89, −0.62], P = 0.0005",
+        "Under known eye state, frozen WaveEdit-EEG beats mixed-state retraining across 1× and 2× budgets (and across 5 non-foundation decoders); under automatic routing, editing comes within 0.03 yr of mixed-state retraining and lowers error further when combined"
       ],
       [
         "A3 · Cross-center & same-site PD transfer",
-        "Cross-site PD: Site A EC (n = 136) → Site B EO (n = 149); Same-site PD replication: n = 49 (25 PD / 24 HC, 5-fold CV)",
+        "Cross-site PD: Site A EC (n = 136) → Site B EO (n = 149); Same-site dual-state PD: n = 49 (25 PD / 24 HC, 5-fold CV)",
         "Cross-site Unedited EO: Brier 0.2374, AUROC 0.686 (const prev Brier 0.2207); 1-subj. EA: Brier 0.2368, AUROC 0.603; Cohort AdaBN: Brier 0.2194, AUROC 0.684. Same-site Unedited EO: Brier 0.2849, AUROC 0.653",
         "Cross-site WaveEdit-EEG: Brier 0.2185, AUROC 0.708 (Edit + AdaBN: 0.2150, 0.709). Same-site WaveEdit-EEG: Brier 0.2489, AUROC 0.665 (5 non-FMs Brier 0.2363 vs 0.2854)",
         "Cross-site Edit − Raw EO: Brier −0.0189 [−0.031, −0.006], P = 0.0025; AUROC +0.022 [−0.006, +0.053], P = 0.129 (reverse B → A: Brier 0.2079 vs 0.1981, AUROC 0.664 vs 0.678). Same-site Edit − Raw EO: Brier −0.0360 [−0.121, +0.049], P = 0.433; reverse EO → EC AUROC 0.655 vs 0.723, P = 0.041",
-        "Forward editing lowers cross-site Brier error (parity with AdaBN) and replicates the same Brier direction in an unconfounded same-site cohort (n = 49); reverse EC → EO transfer does not improve"
+        "Forward editing lowers cross-site Brier error (comparable to AdaBN) and replicates the same Brier direction in an unconfounded same-site cohort (n = 49); reverse EC → EO transfer does not improve"
       ],
       [
         "A4 · Unified 4-state and unseen compound editing",
-        "External Eye (n = 260) and unseen compound Post-EO → Pre-EC (n = 592, zero diagonal supervision)",
+        "External Eye (n = 260) and compound Post-EO → Pre-EC (n = 592, no combined fatigued-EO→rested-EC training pairs)",
         "Ext. Eye single-state editor: 5-FM L2 red. +6.55%, abs. drift 7.18 yr; Compound Eye-only: drift 8.98 yr, Sex AUROC 0.702",
         "Unified 4-state (2.6 MiB full checkpoint): Ext. Eye 5-FM L2 +7.92%, drift 6.85 yr; Seq. Eye → Fatigue: drift 8.80 yr, Sex AUROC 0.707",
         "Ext. Eye drift (Unified − Separate): −0.33 yr [−0.58, −0.09], P = 0.0050; Seq. − Eye-only drift: −0.18 yr [−0.24, −0.11], P = 0.0010; Sex AUROC: +0.005 [+0.002, +0.009], P = 0.0025",
-        "Single unified 4-state operator improves external eye drift and composes sequentially across non-additive eye × fatigue interaction"
+        "Single unified 4-state operator improves external eye drift and composes sequentially across nonlinear eye × fatigue interaction"
       ],
       [
         "A5 · Unseen 2-h cognitive fatigue",
-        "Leave-Dortmund-out brain-age under unseen 2-h fatigue (n = 592; fixed EC and fixed EO)",
-        "2× pooled (EC+EO) vs unedited fatigue: EC MAE 12.91 vs 12.95 yr (P = 0.61); EO MAE 14.06 vs 14.02 yr (P = 0.62)",
+        "Brain-age decoders trained without Dortmund under 2-h fatigue (n = 592; fixed EC and fixed EO)",
+        "Mixed-state retraining (EC+EO) vs unedited fatigue: EC MAE 12.91 vs 12.95 yr (P = 0.61); EO MAE 14.06 vs 14.02 yr (P = 0.62)",
         "Context-triggered Fatigue WaveEdit: EC 5-FM abs. drift 6.63 vs 6.91 yr; EO 10-model MAE 13.86 yr, drift 9.77 yr",
         "Fatigue Edit − Unedited fatigue: EC 5-FM drift −0.28 yr [−0.36, −0.20], P = 0.0010; EO MAE −0.16 yr [−0.25, −0.06], P = 0.0020; EO drift −0.14 yr [−0.21, −0.07], P = 0.0010",
-        "Eye-state pooling does not mitigate unseen fatigue MAE; context-triggered fatigue editing lowers within-subject drift"
+        "Eye-state mixed retraining does not mitigate unseen fatigue MAE; context-triggered fatigue editing lowers within-subject drift"
       ],
       [
         "B1 · ADHD clinical discrimination",
-        "TDBRAIN ADHD vs HC (n = 385, 5-fold CV; 3-cohort editor excluding TDBRAIN)",
-        "Frozen unedited AUROC: EO 0.736, EC 0.752; 2× pooled AUROC: EO 0.777, EC 0.792",
-        "Frozen + WaveEdit AUROC: EO 0.773, EC 0.770; 2× pooled + WaveEdit EO 0.789",
-        "Frozen Edit − Raw: EO +0.038 [+0.015, +0.060], P = 0.0025; EC +0.018 [+0.003, +0.032], P = 0.015; 2× pooled − Frozen Edit (EO): +0.004 [−0.013, +0.019], P = 0.705",
-        "Frozen editing raises ADHD AUROC in both directions; 2× pooled vs frozen editing on EO differed by +0.004 (P = 0.705)"
+        "TDBRAIN ADHD vs HC (n = 385, 5-fold CV; 3-cohort editor trained without TDBRAIN)",
+        "Frozen unedited AUROC: EO 0.736, EC 0.752; Mixed-state retraining AUROC: EO 0.777, EC 0.792",
+        "Frozen + WaveEdit AUROC: EO 0.773, EC 0.770; Mixed-state + WaveEdit EO 0.789",
+        "Frozen Edit − Raw: EO +0.038 [+0.015, +0.060], P = 0.0025; EC +0.018 [+0.003, +0.032], P = 0.015; Mixed-state − Frozen Edit (EO): +0.004 [−0.013, +0.019], P = 0.705",
+        "Frozen editing raises ADHD AUROC in both directions; mixed-state retraining vs frozen editing on EO differed by +0.004 (P = 0.705)"
       ],
       [
         "B2 · MDD clinical discrimination",
         "TDBRAIN MDD vs HC (n = 514, 5-fold CV and ~32 s duration-matched allocation)",
-        "Frozen unedited AUROC: EO 0.644, EC 0.644; Frozen + WaveEdit: EO 0.630, EC 0.645; Same-state 2×EO 0.694",
-        "2× pooled AUROC: EO 0.702, EC 0.692; Duration-matched Dual (EC+EO) 0.718",
-        "2× pooled − Frozen Edit: EO +0.072 [+0.051, +0.093], P < 0.001; EC +0.046 [+0.027, +0.065], P < 0.001; Dual − 2×EO: +0.024 [+0.007, +0.041], P = 0.0075; Dual − 2×EC: +0.036 [+0.019, +0.053], P < 0.001",
-        "Multi-state pooled retraining and duration-matched dual-state recording outperform single-state frozen editing in MDD"
+        "Frozen unedited AUROC: EO 0.644, EC 0.644; Frozen + WaveEdit: EO 0.630, EC 0.645; Eyes-open-only 0.694",
+        "Mixed-state retraining AUROC: EO 0.702, EC 0.692; Duration-matched Dual (EC+EO) 0.718",
+        "Mixed-state − Frozen Edit: EO +0.072 [+0.051, +0.093], P < 0.001; EC +0.046 [+0.027, +0.065], P < 0.001; Dual − EO-only: +0.024 [+0.007, +0.041], P = 0.0075; Dual − EC-only: +0.036 [+0.019, +0.053], P < 0.001",
+        "Mixed-state retraining and duration-matched dual-state recording outperform single-state frozen editing in MDD"
       ],
       [
-        "B3 · Schizophrenia (SCZ) three-arm and pooled boundary",
-        "ASEEG SCZ vs HC (n = 97, paired EC/EO; retrained 3-arm and pooled regimes)",
+        "B3 · Dual-state SCZ three-condition and mixed-retraining boundary",
+        "ASEEG SCZ vs HC (n = 97, dual-state EC/EO; retrained 3-condition and mixed-state regimes)",
         "Retrained EO → EC: Unedited EO 0.774, Recorded EC 0.705; Frozen unedited: EO 0.718, EC 0.710; Frozen Edit: EO 0.687, EC 0.684",
-        "Retrained Edited EC: 0.720; 2× pooled EO 0.767, EC 0.714",
-        "Edited − Unedited EO: −0.055 [−0.092, −0.018], P = 0.0045; Recorded EC − Unedited EO: −0.069 [−0.138, −0.001], P = 0.048; 2× pooled − Frozen Edit (EO): +0.081 [+0.032, +0.130], P = 0.0025",
-        "Both edited and recorded EC yield lower SCZ AUROC than EO, indicating reference-state sensitivity; pooled retraining preserves EO AUROC"
+        "Retrained EO-edited-to-EC: 0.720; Mixed-state retraining EO 0.767, EC 0.714",
+        "EO-edited-to-EC − Unedited EO: −0.055 [−0.092, −0.018], P = 0.0045; Recorded EC − Unedited EO: −0.069 [−0.138, −0.001], P = 0.048; Mixed-state − Frozen Edit (EO): +0.081 [+0.032, +0.130], P = 0.0025",
+        "Both EO-edited-to-EC and recorded EC yield lower SCZ AUROC than EO, indicating reference-state sensitivity; mixed-state retraining preserves EO AUROC"
       ],
       [
-        "B4 · Paired PD three-arm and allocation boundary",
-        "Paired PD vs HC (n = 49, distinct from cross-site PD in A3; retrained 3-arm, allocation, and pooled)",
-        "Retrained EO → EC: Unedited EO 0.617, Edited EC 0.667; Frozen unedited: EO 0.660, EC 0.694; Frozen Edit: EO 0.652, EC 0.642",
-        "Recorded EC: 0.823; 2× pooled: EC 0.772, EO 0.602; Duration-matched 2×EC 0.791 vs Dual 0.731",
-        "Recorded EC − Edited EC: +0.156 [+0.058, +0.257], P = 0.0025; 2× pooled − Frozen Edit (EC): +0.129 [+0.058, +0.203], P < 0.001; Dual − 2×EC: −0.060 [−0.119, −0.007], P = 0.032",
-        "Recorded EC substantially exceeds edited EO in paired PD, and replacing half of EC duration with EO reduces discrimination"
+        "B4 · Dual-state PD three-condition and allocation boundary",
+        "Dual-state PD vs HC (n = 49, distinct from cross-site PD in A3; retrained 3-condition, allocation, and mixed-state)",
+        "Retrained EO → EC: Unedited EO 0.617, EO-edited-to-EC 0.667; Frozen unedited: EO 0.660, EC 0.694; Frozen Edit: EO 0.652, EC 0.642",
+        "Recorded EC: 0.823; Mixed-state retraining: EC 0.772, EO 0.602; Duration-matched EC-only 0.791 vs Dual 0.731",
+        "Recorded EC − EO-edited-to-EC: +0.156 [+0.058, +0.257], P = 0.0025; Mixed-state − Frozen Edit (EC): +0.129 [+0.058, +0.203], P < 0.001; Dual − EC-only: −0.060 [−0.119, −0.007], P = 0.032",
+        "Recorded EC substantially exceeds EO-edited-to-EC in dual-state PD, and replacing half of EC duration with EO reduces discrimination"
       ]
     ],
-    "footnote": "*Unified 10-decoder panel note: Panels A1–A2, Fig. 3a–f, and Supplementary Table 6 evaluate the same 10-decoder panel (fixed random seed, participant-weighted matched schedules with participant-grouped CNN validation; unedited EO MAE 15.78 yr, WaveEdit-EEG MAE 13.88 yr, 2× pooled full MAE 14.85 yr, recorded EC reference 13.03 yr). All paired Δ and two-sided nominal P-values derive from participant-level paired bootstrap resampling (2,000 replicates; minimum two-sided resolution P = 0.0005) on equal-weighted 10-decoder averages computed from unrounded predictions. Post-hoc exploratory Holm–Bonferroni P-values across 21 primary significant contrasts appear in Supplementary Table 7."
+    "footnote": "*Unified 10-decoder panel note: Panels A1–A2, Fig. 3a–f, and Supplementary Table 6 evaluate the same 10-decoder panel (fixed random seed, participant-weighted matched schedules with participant-grouped CNN validation; unedited EO MAE 15.78 yr, WaveEdit-EEG MAE 13.88 yr, mixed-state retraining [2× pooled full] MAE 14.85 yr, recorded EC reference 13.03 yr). All paired Δ and two-sided nominal P-values derive from participant-level paired bootstrap resampling (2,000 replicates; minimum two-sided resolution P = 0.0005) on equal-weighted 10-decoder averages computed separately per decoder from unrounded predictions. All 26 primary, boundary, and key null/comparator contrasts are itemized with effect sizes and 95% CIs in Supplementary Table 7."
   },
   "table3": {
     "headers": [
